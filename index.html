@@ -495,6 +495,7 @@ html.auth[data-view="termo"] #termoApp,html.auth[data-view="ficha"] #fichaApp,ht
   <!-- FINALIZAR: barra igual à do topo, invertida e sem o tema -->
   <section class="sec fim-area" id="s-fim">
     <div class="sec-h"><h2>Finalizar</h2></div>
+    <div class="grid"><div class="f c6"><label for="recebeuChaves">Devolução das chaves recebida por</label><select id="recebeuChaves" name="recebeuChaves"><option value="">Selecione</option><option value="Celso">Celso</option><option value="Diego">Diego</option><option value="Leandro">Leandro</option><option value="Alexandre">Alexandre</option><option value="Marcelo">Marcelo</option><option value="Luciana">Luciana</option></select></div></div>
     <div class="alert" id="errors" hidden></div>
     <div class="bar foot">
       <div class="bar-pri">
@@ -566,7 +567,7 @@ html.auth[data-view="termo"] #termoApp,html.auth[data-view="ficha"] #fichaApp,ht
   </div>
 </main>
 <footer class="credit">
-  <small>© 2026 Antunes Tech v.1.2</small>
+  <small>© 2026 Antunes Tech v.1.3</small>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -919,7 +920,7 @@ function currentRecord(){
   return {
     protocolo:state.protocolo, data:val('data'), tipo:TIPOS[t]||'',
     nome:val('nome'), cpf:val('cpf'), telefone:val('telefone'), email:val('email'), endereco:val('endereco'),
-    imovel1:val('imovel1'), imovel2:val('imovel2'), imovel3:val('imovel3'), imovel4:val('imovel4'), horaRetirada:val('horaRetirada'), devolucao:val('devolucao'),
+    imovel1:val('imovel1'), imovel2:val('imovel2'), imovel3:val('imovel3'), imovel4:val('imovel4'), horaRetirada:val('horaRetirada'), devolucao:val('devolucao'), recebeuChaves:val('recebeuChaves'),
     documento:d?d.nome:'', formato:FORMATOS[rad('docFormato')]||'',
     gostou:SN[rad('gostou')]||'', motivos:motivosSel().join('; '), levouDocs:SN[rad('levouDocs')]||'',
     ateValor:moneyNum(val('ateValor')), garantia:GAR[rad('garantia')]||'',
@@ -1105,7 +1106,7 @@ function fillExample(){
     'r:gostou':'sim','r:levouDocs':'sim',
     comodos:'4',pessoas:'3',criancas:'1',vagas:'1','r:pet':'sim','r:independente':'sim',
     qtsM2:'120',finalidade:'Escritório','r:boaLocal':'sim',
-    ateValor: tipo==='residencial' ? '2.800,00' : '6.500,00','r:garantia':'seguro',aceite:true});
+    ateValor: tipo==='residencial' ? '2.800,00' : '6.500,00','r:garantia':'seguro',recebeuChaves:'Celso',aceite:true});
   { const r=$('padCliente').getBoundingClientRect(); if(r.height) pad.setAspect(r.width/r.height); }
   syncAddr(true); pad.setStrokes(exampleSignature()); state.assinadoEm=Date.now(); state.exemplo=true; state.protocolo=newProtocol();
   resetUI(); refresh(); writeDraft();
@@ -1227,6 +1228,7 @@ function renderTerm(doc){
     row([T('Interesse: Qts m'),{t:'2',sup:true},T(' ( '),V(val('qtsM2'),4),T(' ) - Finalidade: '),V(val('finalidade'),14),{t:'- Precisa de boa localização: ',at:0.52},...CB(rad('boaLocal')==='sim','Sim'),...CB(rad('boaLocal')==='nao','Não')]);
   }
   row([T('Até que valor R$ '),V(val('ateValor'),14),{t:'–  Tipo de Garantia: ',at:0.36},...CB(rad('garantia')==='fiador','Fiador'),...CB(rad('garantia')==='seguro','Seguro Fiança'),...CB(rad('garantia')==='caucao','Depósito Caução')]);
+  row([T('Devolução das chaves recebida por: '),V(val('recebeuChaves'),24)]);
 
   /* rodapé das páginas deste termo */
   const stamp='Gerado em '+fmtStamp(Date.now());
@@ -1360,6 +1362,7 @@ const XLSX_COLS = [
   ['Imóvel visitado 4','imovel4',34],
   ['Hora da retirada','horaRetirada',11],
   ['Devolver até','devolucao',11],
+  ['Chaves recebidas por','recebeuChaves',16],
   ['Documento','documento',30],
   ['Físico ou digital','formato',12],
   ['Gostou do imóvel','gostou',11],
